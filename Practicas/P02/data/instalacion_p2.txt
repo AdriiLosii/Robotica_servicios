@@ -1,0 +1,21 @@
+--
+práctica p2
+--
+
+# crear un entorno virtual
+c:\Users\usuario\Desktop> "c:\Program files\Python39"\python39.exe -m venv p2env
+c:\Users\usuario\Desktop> p2env\Scripts\activate.bat
+
+# instalar librerías
+(p2env) c:\Users\usuario\Desktop> pip3 install mediapipe
+(p2env) c:\Users\usuario\Desktop> pip3 install deepface fer
+
+# probar el código de ejemplo
+(p2env) c:\Users\usuario\Desktop> cd P2data
+(p2env) c:\Users\usuario\Desktop\P2data> python base.py
+(p2env) c:\Users\usuario\Desktop\P2data> python algo_1.py
+
+# salir
+(p2env) c:\Users\usuario\Desktop\P2data> ..\p2env\Scripts\deactivate.bat
+c:\Users\usuario\Desktop>
+

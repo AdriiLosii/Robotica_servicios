@@ -1,0 +1,20 @@
+topic: ~PositiveResponse()
+language: spe
+
+# Defining extra concepts out of words or group of words
+#concept:(hello) [hello hi hey "good morning" greetings]
+
+# Catching inputs and triggering outputs
+#u:(e:onStart) $onStopped=1
+
+# Replying to speech
+#u:(~hello) ~hello
+
+#Saludo
+u: (Hola) Hola, ¿ya te vas hoy?
+# PreguntaEstadia
+u: (Si) ¿Cómo ha sido tu estadía en nuestro hotel?
+# RespuestaPositiva
+u: (Bien) Me alegra escuchar eso. Espero volver a verte pronto.
+# Despedida
+u: (Adiós) ¡Nos vemos! $onStopped=1

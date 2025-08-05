@@ -1,0 +1,15 @@
+#!/usr/bin/env python
+# encoding: utf-8
+
+import cv2 as cv
+from fer import FER
+
+emotion_detector = FER(mtcnn=True)
+
+...
+
+#face = emotion_detector.detect_emotions(frame)
+#print(face)
+
+dominant_emotion, emotion_score = emotion_detector.top_emotion(frame)
+print(dominant_emotion, emotion_score)

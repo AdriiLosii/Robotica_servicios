@@ -1,0 +1,5 @@
+3, 5, 2, 2, img/shoes.png
+2, 20, 4, 4, img/flowerpot.png
+15, 1, 4, 4, img/flowerpot.png
+6, 21, 2, 2, img/cactus.png
+

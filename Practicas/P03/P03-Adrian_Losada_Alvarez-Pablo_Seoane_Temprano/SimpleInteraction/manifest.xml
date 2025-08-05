@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<package version="0.0.0" uuid="simpleinteraction-1c34a2" installOnlyAtStartup="false">
+ <names>
+  <name lang="en_US">SimpleInteraction</name>
+ </names>
+ <supportedLanguages>
+  <language>en_US</language>
+  <language>es_ES</language>
+ </supportedLanguages>
+ <descriptionLanguages>
+  <language>en_US</language>
+  <language>es_ES</language>
+ </descriptionLanguages>
+ <contents>
+  <behaviorContent path="behavior_1">
+   <userRequestable/>
+   <nature>interactive</nature>
+   <permissions/>
+  </behaviorContent>
+  <dialogContent topicName="NegativeResponse" typeVersion="1.0">
+   <topic language="en_US" path="NegativeResponse/NegativeResponse_enu.top"/>
+   <topic language="es_ES" path="NegativeResponse/NegativeResponse_spe.top"/>
+  </dialogContent>
+  <dialogContent topicName="PositiveResponse" typeVersion="1.0">
+   <topic language="en_US" path="PositiveResponse/PositiveResponse_enu.top"/>
+   <topic language="es_ES" path="PositiveResponse/PositiveResponse_spe.top"/>
+  </dialogContent>
+  <dialogContent topicName="DespedidaNoFinal" typeVersion="1.0">
+   <topic language="en_US" path="DespedidaNoFinal/DespedidaNoFinal_enu.top"/>
+   <topic language="es_ES" path="DespedidaNoFinal/DespedidaNoFinal_spe.top"/>
+  </dialogContent>
+ </contents>
+</package>

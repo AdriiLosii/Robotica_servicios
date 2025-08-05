@@ -1,0 +1,80 @@
+En la introducción indicar:
+ES NECESARIO INSTALAR "PyAudio" y "pyttsx3" PARA QUE FUNCIONE, INSTRUCCIONES:
+pip install pyaudio
+pip install pyttsx3
+
+
+Códigos desarrollados
+head_tilt_detector.py:
+Se parte del código base del campus virtual "algo_1.py"
+Para este código simplemente se toman los 3 puntos clave para determinar la inclinación de la cabeza del alumno:
+Punto 1 = nariz, punto 2 = ojo derecho, punto 3 = ojo izquierdo
+A partir de estos puntos clave se puede determinar la inclinación de la cabeza mediante la siguiente lógica condicional:
+	- Si la posición X de la nariz es más pequeña que la posición X del ojo derecho -> Cabeza rotada hacia la derecha
+	- Si la posición X de la nariz es más grande que la posición X del ojo izquierdo -> Cabeza rotada hacia la izquierda
+	- Si el hueco entre los ojos y la nariz es más pequeño que el umbral definido -> Cabeza rotada hacia arriba
+	- Si el hueco entre los ojos y la nariz es más grande que el umbral definido -> Cabeza rotada hacia abajo
+	- En otro caso -> Cabeza sin rotación/mirando al frente
+
+
+emotion_detector.py:
+Se parte del script dado en el campus virtual "algo_2.py" el cual muestra distintos mesh para las diferentes 
+partes de la cara (contorno de la cara, cejas, ojos y boca), con los cuales se determina la emoción expresada
+por el alumno. La forma más robusta y sencilla de lograr un detector de emociones, aunque computacionalmente 
+cara, sería utilizar un modelo entrenado con las distintas expresiones faciales
+-Problemas encontrados:
+1. Inestabilidad al acercarse/alejarse de la cámara ->
+	Solución 1: Tomar el primer frame de la imagen para utilizarlo de referencia, el problema en parte persiste: una persona no se va a mantener inmóvil toda la grabación
+	Solución 2: Normalización respecto al tamaño del óvalo de la cara
+2. Emociones como sorprendido, miedo, asco, desprecio fueron descartadas ya que añadían complejidad extra a la diferenciación 
+de otras emociones más importantes para el uso de nuestro algoritmo (atención del alumno)
+
+
+eye_tracker.py:
+Se parte del código base del campus virtual "algo_2b.py"
+Primer enfoque, utilizar las imágenes recortadas de los ojos para estimar la posición del iris del ojo
+	Problema encontrado: la imagen puede variar de tamaño si se abre o cierra el ojo, por lo tanto se deben
+	utilizar umbrales proporcionales al tamaño de la ventana, esto era una solución muy inestable, las ventanas varían mucho
+	sus dimensiones, además era muy difícil diferenciar cuando el alumno miraba hacia arriba/centro/abajo
+	Solución 1: (idea, no llegó a ser implementada por poca fiabilidad) Mantener tamaño de la imagen recortada constante
+	Solución 2: En lugar de utilizar la posición del iris, se calcula la relación de visibilidad de la esclerótica horizontalmente
+	para determinar si está mirando a la izquierda/derecha, se intentó hacer lo mismo verticalmente pero no resultó igual de eficaz,
+	ya que al mirar hacia abajo el párpado tapa la zona visible del ojo en gran parte
+	Solución 3: Para determinar si mira izquierda/derecha sigue igual, pero para determinar si mira hacia arriba o abajo se calcula la apertura media normalizada
+	a partir del ancho del ojo en cada instante para mantener la invariabilidad a la distancia del usuario a la cámara de ambos ojos y se definen dos umbrales, 
+	uno para definir cuando el alumno está mirando hacia arriba (umbral máximo de apertura del ojo) y otro para definir cuando está mirando hacia abajo 
+	(umbral mínimo de apertura del ojo)
+
+
+blink_counter.py:
+Este código nace del código anterior "eye_tracker.py" ya que necesitamos obtener en parte la misma información, la apertura de los ojos.
+Es importante destacar un detalle en este código, necesitamos saber si se han vuelto a abrir los ojos tras haberlos cerrado para así contar un pestañeo,
+ya que si simplemente sumamos 1 al contador de pestañeos cada vez que se cierran los ojos (es decir, la apertura de ojos detectada es inferior al umbral definido)
+estaremos aumentando en 1 cada tick de ejecución mientras que los ojos estén cerrados.
+
+
+pose_estimator.py:
+Este código fue una idea que se me ocurrió pero no tiene gran relevancia ya que la identificación de la atención del 
+alumno a partir de su pose es una tarea bastante complicada por lo general, de la misma manera que para el script de las emociones "emotion_detector.py"
+creo que el mejor método para que funcione correctamente sería mediante el uso de un modelo entrenado con distintas poses positivas (atendiendo) y otras 
+negativas (alumno recostado, brazos detrás de la cabeza, etc.). Para mi versión quedará simplificado a que si el alumno tiene los brazos por debajo de los
+hombros significa que está atendiendo.
+
+
+noise_detector.py:
+Este código detecta si el alumno se encuentra en un entorno rodeado de ruidos o distracciones, funciona mediante el uso del micrófono del estudiante, por lo tanto
+deberá estar operativo, si el ruido medio en un instante de tiempo es superior al umbral establecido como ruido distractor (75 dB), el programa alertará de ello.
+
+
+Programa final -> attention_span.py:
+Para la realización del código final que determinará si el alumno se encuentra concentrado y está prestando atención a la lección del profesor se deben de juntar
+todos los detectores anteriores en un script que tenga en cuenta todas las condiciones (inclinación de la cabeza, emoción, dirección de la mirada, etc.). Tras la 
+construcción de este detector general, debemos pasar al gestor de diálogos (lección del profesor) en la cual estará hablando (blah blah blah...) hasta que pase cierto
+tiempo y deba contar un chiste para hacer sonreír al alumno, lo haga enfadar o lo ponga triste para ver si realmente le está prestando atención, o en otro caso en el 
+que el alumno deje de prestar atención antes de haber pasado suficiente tiempo, el profesor hará un comentario para llamar la atención de este y que vuelva a concentrarse
+en la lección.
+
+
+
+Problemática general y conclusión:
+Adaptación a cada persona, entorno, cámara... (desarrolla esta parte y con la información anterior escribe una conclusión)

@@ -1,0 +1,25 @@
+problemas:
+
+- de momento sólo se admite un único robot
+- quiero figuras humanas con un recorrido preestablecido
+- no hay scroll visual, estoy limitado a una pantalla
+
+versión 2.1
+--
+- corregir, espero, el problema de los sensores de proximidad laterales
+- añadir un nuevo mapa más grande
+
+versión 2.2
+--
+- añadir desgaste de batería, celdas de recarga y función recharge()
+
+versión 2.3
+--
+- corregir, espero que de manera definitiva, el problema de los sensores de proximidad laterales
+
+versión 2.4
+--
+- los sensores de proximidad laterales estaban intercambiados ¡buf!
+- el sensor de proximidad delantero no se visualiza, pero check_collision() funciona
+- ejemplos de seguimiento de paredes (3 niveles) y nuevo mapa
+

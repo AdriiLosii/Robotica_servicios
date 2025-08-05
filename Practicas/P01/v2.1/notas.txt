@@ -1,0 +1,7 @@
+problemas:
+
+- de momento sólo se admite un único robot
+- quiero más variedad de imágenes
+- quiero figuras humanas con un recorrido preestablecido
+- no hay scroll visual, estoy limitado a una pantalla
+
